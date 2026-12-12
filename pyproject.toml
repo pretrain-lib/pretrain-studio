@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pretrain-studio"
+version = "1.0.0"
+description = "pretrain studio: a local web control room for the pretrain library (train, fine-tune, benchmark, convert, chat)"
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["pretrain", "llm", "training", "fine-tuning", "lora", "diffusion", "webui"]
+license = "MIT"
+dependencies = ["pretrain>=0.3.0", "fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9", "psutil>=5.9"]
+
+[project.optional-dependencies]
+all = ["pretrain[all]>=0.3.0"]
+
+[project.scripts]
+pretrain-studio = "pretrain_studio.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pretrain_studio"]
+
+[project.urls]
+Homepage = "https://pypi.org/project/pretrain-studio/"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["tailwind/node_modules", "dist"]

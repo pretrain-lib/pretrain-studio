@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pretrain studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3Eps%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="stylesheet" href="/static/vendor/github-dark.min.css">
+</head>
+<body class="overflow-hidden">
+  <div id="app" class="flex h-full">
+    <!-- sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-line bg-[#0c0c0e] transition-transform lg:static lg:translate-x-0">
+      <div class="flex h-14 items-center gap-2.5 border-b border-line px-4">
+        <div class="grid h-8 w-8 place-items-center rounded-lg bg-white font-mono text-[11px] font-bold text-black">ps</div>
+        <div class="leading-tight">
+          <div class="text-sm font-semibold text-white">pretrain studio</div>
+          <div class="font-mono text-[10px] text-dim">train · fine-tune · chat</div>
+        </div>
+      </div>
+      <nav id="nav" class="flex-1 overflow-y-auto px-2 pb-4"></nav>
+      <div id="side-stats" class="border-t border-line p-3 text-[11px] text-muted"></div>
+    </aside>
+    <div id="backdrop" class="fixed inset-0 z-30 hidden bg-black/60 lg:hidden"></div>
+
+    <!-- main -->
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="flex h-14 shrink-0 items-center gap-3 border-b border-line bg-ink/80 px-4 backdrop-blur">
+        <button id="menu-btn" class="btn btn-quiet btn-icon lg:hidden" aria-label="Menu"></button>
+        <div id="crumbs" class="min-w-0 flex-1 truncate text-sm text-muted"></div>
+        <div id="top-stats" class="hidden items-center gap-2 md:flex"></div>
+      </header>
+      <main id="view" class="min-h-0 flex-1 overflow-y-auto"></main>
+    </div>
+  </div>
+  <div id="toasts" class="pointer-events-none fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
+  <div id="modal-root"></div>
+
+  <script src="/static/vendor/marked.umd.js"></script>
+  <script src="/static/vendor/purify.min.js"></script>
+  <script src="/static/vendor/highlight.min.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

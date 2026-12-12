@@ -1,11 +1,4 @@
-<div align="center">
-<pre>
-╭─╮╭─╴╭─╴╭╮╷╶┬╴ ╭─╮╭─╮╭─╮
-├─┤│╶╮├╴ │╰┤ │  │ ││ │  │
-╵ ╵╰─╯╰─╴╵ ╵ ╵  ╰─╯╰─╯  ╵
-</pre>
-</div>
-<br>
+# pretrain studio
 
 A local web app that gives you full control over the [`pretrain`](https://pypi.org/project/pretrain/) library. You can train and fine-tune text and image models, benchmark your GPU, check your data, convert and export weights, and chat with any model you trained in an OpenWebUI-style chat. It all runs on your own machine.
 
@@ -43,7 +36,7 @@ You need Python 3.10 or newer and an NVIDIA GPU with a recent driver. A CPU also
 ### 1. Make a virtual environment
 
 ```bash
-cd agent007
+cd pretrain-studio
 python -m venv .venv
 # Windows:  .venv\Scripts\activate
 # Linux/macOS:  source .venv/bin/activate
@@ -61,19 +54,28 @@ pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu126
 
 **Apple Silicon or CPU:** `pip install torch`
 
-### 3. Install Agent 007
+### 3. Install pretrain studio
+
+From PyPI:
+
+```bash
+pip install "pretrain-studio[all]"
+pretrain-studio            # opens http://localhost:7070
+```
+
+Or from this folder:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-This installs `pretrain[all]` (including bitsandbytes, which QLoRA and 8-bit AdamW need), FastAPI and uvicorn. If you prefer, `pip install -e .` installs the same things and adds an `agent007` command.
+This installs `pretrain[all]` (including bitsandbytes, which QLoRA and 8-bit AdamW need), FastAPI and uvicorn. If you prefer, `pip install -e .` installs the same things and adds a `pretrain-studio` command.
 
 ## Run
 
 ```bash
-python run.py                 # opens http://localhost:7007
-python run.py --port 8000 --workspace D:\ml\agent007 --no-browser
+python run.py                 # opens http://localhost:7070
+python run.py --port 8000 --workspace D:\ml\studio --no-browser
 ```
 
 On Windows you can double-click `start.bat`. On Linux or macOS, run `./start.sh`. Both use `.venv` if it exists.
@@ -82,10 +84,10 @@ The app listens on `127.0.0.1` only. `--host 0.0.0.0` makes it reachable from yo
 
 ### Where things go
 
-The default workspace is `~/agent007-workspace`. You can change it in Settings or with `--workspace`.
+The default workspace is `~/pretrain-studio-workspace`. You can change it in Settings or with `--workspace`.
 
 ```
-agent007-workspace/
+pretrain-studio-workspace/
   data/      uploads and files you write in the app
   runs/      training outputs: <out>/final, <out>/checkpoint-N, log.jsonl, samples/
   exports/   HF exports, merged models, converted weights
@@ -116,7 +118,7 @@ Good settings for 8 GB:
 - **Jobs** run `python -m pretrain.cli …` as separate processes, so a crash or an out-of-memory error never takes the app down. Training keeps going if you close the browser. Stop sends Ctrl+C (Ctrl+Break on Windows), and checkpoints written so far are kept. **Resume** reruns the command with `--resume <latest checkpoint>`. If you restart the server while a job is running, the job shows as `detached`. It keeps running, but its log isn't streamed live any more.
 - **Curves** come from `<out>/log.jsonl`. The log view understands tqdm progress bars.
 - **Chat** keeps one model in memory (GPU when available, in half precision). Models trained from scratch have no chat template, so by default they complete your text. Switch "Prompt format" to "User/Assistant transcript" to chat with them. HF and fine-tuned models use their own chat template.
-- **Hub models** download on first use into the normal Hugging Face cache. For gated models (Llama), run `huggingface-cli login` once in a terminal. Agent 007 never asks for, stores or logs tokens.
+- **Hub models** download on first use into the normal Hugging Face cache. For gated models (Llama), run `huggingface-cli login` once in a terminal. pretrain studio never asks for, stores or logs tokens.
 - **Hub uploads** are private unless you turn on "Make public".
 
 ### REST API
@@ -124,18 +126,18 @@ Good settings for 8 GB:
 The UI uses a small JSON API that you can script against. A few examples:
 
 ```bash
-curl -X POST localhost:7007/api/jobs -H "content-type: application/json" \
+curl -X POST localhost:7070/api/jobs -H "content-type: application/json" \
   -d '{"kind":"train-text","params":{"data":"data/corpus.txt","params":"50M","tokenizer":"bpe","steps":10000,"out":"runs/my-lm"}}'
-curl localhost:7007/api/jobs/<id>                 # status + metrics
-curl -X POST localhost:7007/api/jobs/<id>/stop
-curl -X POST localhost:7007/api/chat/load -d '{"model":"runs/my-lm/final"}' -H "content-type: application/json"
+curl localhost:7070/api/jobs/<id>                 # status + metrics
+curl -X POST localhost:7070/api/jobs/<id>/stop
+curl -X POST localhost:7070/api/chat/load -d '{"model":"runs/my-lm/final"}' -H "content-type: application/json"
 ```
 
-Interactive docs are at http://localhost:7007/docs. Job `params` use the CLI flag names without the leading `--`.
+Interactive docs are at http://localhost:7070/docs. Job `params` use the CLI flag names without the leading `--`.
 
 ## Changing the styling
 
-The UI is plain JavaScript (`agent007/static/js/app.js`) with Tailwind CSS v4, precompiled into `agent007/static/css/app.css`, so you don't need Node to run the app. To change the styles:
+The UI is plain JavaScript (`pretrain_studio/static/js/app.js`) with Tailwind CSS v4, precompiled into `pretrain_studio/static/css/app.css`, so you don't need Node to run the app. To change the styles:
 
 ```bash
 cd tailwind

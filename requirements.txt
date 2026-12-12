@@ -1,0 +1,6 @@
+# pretrain studio: install torch FIRST (see README: GTX 10xx cards need torch 2.14.0 from the cu126 index)
+pretrain[all]>=0.3.0
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+psutil>=5.9

@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@source "../pretrain_studio/static";
+
+@theme {
+  --color-ink: #0a0a0c;
+  --color-panel: #111114;
+  --color-panel2: #16161a;
+  --color-raise: #1c1c21;
+  --color-line: #26262c;
+  --color-line2: #34343c;
+  --color-fg: #ececf1;
+  --color-muted: #9a9aa5;
+  --color-dim: #6b6b76;
+  --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  html, body { @apply h-full bg-ink text-fg antialiased; }
+  body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+  ::selection { background: #ffffff; color: #000; }
+  * { scrollbar-width: thin; scrollbar-color: #2e2e35 transparent; }
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-thumb { background: #2e2e35; border-radius: 8px; }
+  input[type=number]::-webkit-inner-spin-button { opacity: .3; }
+  select { background-image: none; }
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-panel; }
+  .card-pad { @apply p-5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition select-none whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer; }
+  .btn-primary { @apply bg-white text-black hover:bg-zinc-200; }
+  .btn-ghost { @apply border border-line bg-panel2 text-fg hover:border-line2 hover:bg-raise; }
+  .btn-quiet { @apply text-muted hover:text-fg hover:bg-white/5; }
+  .btn-sm { @apply px-2.5 py-1.5 text-xs rounded-md; }
+  .btn-icon { @apply p-2; }
+  .input { @apply w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm text-fg placeholder:text-dim outline-none transition focus:border-white/50 focus:ring-2 focus:ring-white/10; }
+  .label { @apply mb-1.5 block text-xs font-medium text-muted; }
+  .help { @apply mt-1 text-[11px] leading-snug text-dim; }
+  .badge { @apply inline-flex items-center gap-1 rounded-md border border-line bg-panel2 px-1.5 py-0.5 font-mono text-[11px] text-muted; }
+  .kbd { @apply rounded border border-line bg-panel2 px-1.5 py-0.5 font-mono text-[11px] text-muted; }
+  .h1 { @apply text-2xl font-semibold tracking-tight text-white; }
+  .h2 { @apply text-base font-semibold text-white; }
+  .sub { @apply text-sm text-muted; }
+  .navlink { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted transition hover:bg-white/5 hover:text-fg; }
+  .navlink.active { @apply bg-white/[0.07] text-white; }
+  .navhead { @apply px-3 pt-5 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-dim; }
+  .tile { @apply rounded-xl border border-line bg-panel px-4 py-3; }
+  .tile-k { @apply text-[11px] uppercase tracking-wider text-dim; }
+  .tile-v { @apply mt-1 font-mono text-lg text-white; }
+  .term { @apply overflow-auto rounded-xl border border-line bg-black p-4 font-mono text-[12px] leading-relaxed text-zinc-300 whitespace-pre-wrap break-all; }
+  .table { @apply w-full text-left text-sm; }
+  .table th { @apply border-b border-line px-3 py-2 text-[11px] font-medium uppercase tracking-wider text-dim; }
+  .table td { @apply border-b border-line/60 px-3 py-2.5 align-middle; }
+  .table tr:hover td { @apply bg-white/[0.02]; }
+  .seg { @apply inline-flex rounded-lg border border-line bg-panel2 p-0.5; }
+  .seg button { @apply rounded-md px-3 py-1.5 text-xs text-muted transition hover:text-fg; }
+  .seg button.on { @apply bg-white text-black; }
+  .toggle { @apply relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-line2 bg-raise transition; }
+  .toggle::after { content: ""; @apply absolute left-0.5 h-3.5 w-3.5 rounded-full bg-dim transition; }
+  .toggle.on { @apply border-white bg-white; }
+  .toggle.on::after { @apply translate-x-4 bg-black; }
+  .choice { @apply cursor-pointer rounded-xl border border-line bg-panel p-4 text-left transition hover:border-line2 hover:bg-panel2; }
+  .choice.on { @apply border-white bg-panel2 ring-1 ring-white; }
+  .dot-live { @apply inline-block h-1.5 w-1.5 rounded-full bg-white animate-pulse; }
+  .icon-box { @apply grid h-8 w-8 place-items-center rounded-lg border border-line bg-panel2 text-white; }
+  .divider { @apply border-t border-line; }
+
+  /* chat markdown */
+  .md { @apply text-[15px] leading-7 text-zinc-200 break-words; overflow-wrap: anywhere; }
+  .md p { @apply my-3 first:mt-0 last:mb-0; }
+  .md h1, .md h2, .md h3 { @apply mt-5 mb-2 font-semibold text-white; }
+  .md h1 { @apply text-xl; } .md h2 { @apply text-lg; } .md h3 { @apply text-base; }
+  .md ul { @apply my-3 list-disc pl-6; } .md ol { @apply my-3 list-decimal pl-6; }
+  .md li { @apply my-1; }
+  .md a { @apply text-white underline underline-offset-2; }
+  .md blockquote { @apply my-3 border-l-2 border-line2 pl-4 text-muted; }
+  .md code { @apply rounded bg-raise px-1.5 py-0.5 font-mono text-[13px] text-white; }
+  .md pre { @apply relative my-3 overflow-x-auto rounded-xl border border-line bg-[#0d0d10] p-4; }
+  .md pre code { @apply bg-transparent p-0 text-[13px] leading-6; }
+  .md table { @apply my-3 w-full text-sm; }
+  .md th, .md td { @apply border border-line px-3 py-1.5; }
+  .md hr { @apply my-5 border-line; }
+}
+
+.hljs { background: transparent !important; }
+.fade-in { animation: fade .18s ease-out; }
+@keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.caret::after { content: "▍"; animation: blink 1s steps(1) infinite; margin-left: 1px; color: #fff; }
+@keyframes blink { 50% { opacity: 0; } }
+.grid-bg { background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,255,255,.06), transparent 70%); }
